@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html, body {
+    background: #08080f;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(12px);
+    border: 0.5px solid rgba(255,255,255,0.07);
+  }
+  .card {
+    @apply bg-bg-2 rounded-xl2 border border-border;
+  }
+  .btn-primary {
+    @apply bg-brand-purple hover:opacity-85 text-white font-medium rounded-lg
+           px-5 py-2.5 text-sm transition-opacity cursor-pointer border-0;
+  }
+  .btn-ghost {
+    @apply bg-transparent hover:bg-white/5 text-white/55 hover:text-white
+           border border-border-strong rounded-lg px-5 py-2.5 text-sm
+           transition-all cursor-pointer;
+  }
+  .input {
+    @apply w-full bg-bg border border-border-strong rounded-lg px-3.5 py-2.5
+           text-sm text-white placeholder-white/25 outline-none
+           focus:border-brand-purple/50 transition-colors;
+  }
+  .section-label {
+    @apply text-[10px] text-white/30 uppercase tracking-[1.2px] font-medium;
+  }
+  .page-title {
+    @apply font-display text-2xl font-semibold tracking-tight;
+  }
+}
